@@ -48,7 +48,7 @@ const RetroCinemaVideo = ({ children }) => {
 
   const [showControls, setShowControls] = useState(true);
   const [crtEffect, setCrtEffect] = useState(true);
-  const [rainOverlay, setRainOverlay] = useState(true);
+  const [rainOverlay, setRainOverlay] = useState(false);
   const [isHoveringSeek, setIsHoveringSeek] = useState(false);
   const [hoverSeekTime, setHoverSeekTime] = useState(0);
   const [hoverSeekPos, setHoverSeekPos] = useState(0);
@@ -96,7 +96,7 @@ const RetroCinemaVideo = ({ children }) => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3, ease: 'easeOut' }}
       onMouseMove={handleMouseMove}
-      className="fixed inset-0 z-[9998] bg-[#030509]/95 backdrop-blur-2xl flex flex-col justify-between select-none overflow-hidden"
+      className="fixed inset-0 z-[9998] bg-[#030509]/95 flex flex-col justify-between select-none overflow-hidden"
     >
       {/* Rain Droplets Overlay on Screen */}
       {rainOverlay && (
@@ -111,8 +111,8 @@ const RetroCinemaVideo = ({ children }) => {
       )}
 
       {/* Ambient Backlight Glow Matching Song Mood */}
-      <div className="absolute inset-0 pointer-events-none z-0 flex items-center justify-center opacity-30 blur-[140px]">
-        <div className="w-[60vw] h-[60vh] bg-gradient-to-tr from-[#e2a450]/40 via-indigo-600/30 to-amber-500/20 rounded-full animate-pulse"></div>
+      <div className="absolute inset-0 pointer-events-none z-0 flex items-center justify-center opacity-30 blur-3xl">
+        <div className="w-[60vw] h-[60vh] bg-gradient-to-tr from-[#e2a450]/40 via-indigo-600/30 to-amber-500/20 rounded-full"></div>
       </div>
 
       {/* ============================================================ */}
